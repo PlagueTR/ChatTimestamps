@@ -3,7 +3,7 @@
   "id": "${mod_id}",
   "version": "${mod_version}",
   "name": "${mod_name}",
-  "description": "${mod_desc}",
+  "description": "${mod_description}",
   "authors": [
     "${mod_author}"
   ],
@@ -11,25 +11,31 @@
     "sources": "${mod_sources}"
   },
   "license": "${mod_license}",
-  "icon": "assets/plagueschattimestamps/icon.png",
-  "environment": "client",
+  "icon": "assets/${mod_id}/icon.png",
+  "environment": "${fabric_environment}",
+  "accessWidener": "${mod_id}.accesswidener",
   "entrypoints": {
     "main": [
       "space.plague.plagueschattimestamps.fabric.MainFabric"
+    ],
+    "client": [
+      "space.plague.plagueschattimestamps.fabric.ClientMainFabric"
     ],
     "modmenu": [
       "space.plague.plagueschattimestamps.fabric.config.gui.ModMenuIntegration"
     ]
   },
   "mixins": [
-    "plagueschattimestamps.mixins.json"
+    "${mod_id}.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=${fabric_loader_version}",
-    "minecraft": "~${minecraft_version}",
-    "java": ">=${java_version}"
+    "minecraft": "${minecraft_version}",
+    "java": ">=${java_version}"<% if (architectury_api_version) { %>,
+    "architectury": ">=${architectury_api_version}"<% } %>
   },
   "suggests": {
-    "modmenu": ">=${mod_menu_version}"
+    "modmenu": ">=${mod_menu_version}"<% if (cloth_config_version) { %>,
+    "${cloth_config_id}": ">=${cloth_config_version}"<% } %>
   }
 }
