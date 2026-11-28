@@ -4,18 +4,32 @@ import space.plague.plagueschattimestamps.config.ModConfig;
 
 import com.google.common.collect.MapMaker;
 
+import net.minecraft.client.gui.components.ChatComponent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.Style;
 
+import java.lang.ref.WeakReference;
 import java.util.concurrent.ConcurrentMap;
 
 public final class Timestamps {
 
     private static final ConcurrentMap<Object, Long> ARRIVAL_TIMES = new MapMaker().weakKeys().makeMap();
     private static final String DELETED_MARKER_KEY = "chat.deleted_marker";
+    private static volatile WeakReference<ChatComponent> chat = new WeakReference<>(null);
 
     private Timestamps() {
+    }
+
+    public static void setChat(ChatComponent component) {
+        chat = new WeakReference<>(component);
+    }
+
+    public static void refreshChat() {
+        ChatComponent component = chat.get();
+        if (component != null) {
+            component.rescaleChat();
+        }
     }
 
     public static Component decorate(Object message, Component content) {

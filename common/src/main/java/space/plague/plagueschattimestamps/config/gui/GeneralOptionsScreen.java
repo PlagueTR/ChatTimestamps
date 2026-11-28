@@ -1,6 +1,7 @@
 package space.plague.plagueschattimestamps.config.gui;
 
 import space.plague.plagueschattimestamps.Main;
+import space.plague.plagueschattimestamps.Timestamps;
 import space.plague.plagueschattimestamps.config.ModConfig;
 
 import me.shedaniel.clothconfig2.api.ConfigBuilder;
@@ -24,7 +25,10 @@ public final class GeneralOptionsScreen {
         ConfigBuilder builder = ConfigBuilder.create()
                 .setParentScreen(parent)
                 .setTitle(text(Main.MOD_NAME + " - General"))
-                .setSavingRunnable(Main::saveConfig);
+                .setSavingRunnable(() -> {
+                    Main.saveConfig();
+                    Timestamps.refreshChat();
+                });
         builder.transparentBackground();
 
         ConfigEntryBuilder entryBuilder = builder.entryBuilder();
