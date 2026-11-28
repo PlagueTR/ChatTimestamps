@@ -6,9 +6,9 @@ import space.plague.plagueschattimestamps.config.ModConfigManager;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import java.sql.Timestamp;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -17,23 +17,34 @@ public final class Main {
 
     public static final String MOD_ID = "plagueschattimestamps";
     public static final String MOD_NAME = "Plague Chat Timestamps";
-    public static final Logger LOGGER = LogManager.getLogger(MOD_ID);
+    public static final Logger LOGGER = LogManager.getLogger(MOD_NAME);
 
-    public static final String repl = "\u200B";
+    private static final char PLACEHOLDER = '​';
+    private static final Pattern AMPERSAND_CODE = Pattern.compile("(?i)&([0-9a-fk-or])");
+    private static final Pattern SECTION_CODE = Pattern.compile("(?i)§[0-9a-fk-or]");
 
-    public static final Pattern p = Pattern.compile("(§[0-9a-fk-or])");
+    private static final class Format {
+        final SimpleDateFormat dateFormat;
+        final String[] codes;
 
-    public static String []formats;
+        Format(SimpleDateFormat dateFormat, String[] codes) {
+            this.dateFormat = dateFormat;
+            this.codes = codes;
+        }
+    }
 
-    public static SimpleDateFormat sdf;
+    private static volatile Format format = parse(ModConfig.DEFAULT_TIMESTAMP_FORMAT);
+
+    private Main() {
+    }
 
     public static void init() {
-        LOGGER.info("[" + MOD_NAME + "] Loading...");
+        LOGGER.info("Loading...");
 
-        ModConfigManager.initializeConfig();
-        SetFormat(ModConfigManager.getConfig().getTimestampFormat());
+        ModConfigManager.load();
+        setFormat(getConfig().getTimestampFormat());
 
-        LOGGER.info("[" + MOD_NAME + "] All done!");
+        LOGGER.info("All done!");
     }
 
     public static ModConfig getConfig() {
@@ -44,46 +55,57 @@ public final class Main {
         ModConfigManager.save();
     }
 
-    public static void SetFormat(String timestampFormat) {
+    public static boolean isValidFormat(String timestampFormat) {
+        return parse(timestampFormat) != null;
+    }
 
-        LOGGER.info("[" + MOD_NAME + "] Setting format: " + timestampFormat + "...");
+    public static void setFormat(String timestampFormat) {
+        Format parsed = parse(timestampFormat);
+        if (parsed == null) {
+            LOGGER.warn("Invalid timestamp format {}, using the default format", timestampFormat);
+            parsed = parse(ModConfig.DEFAULT_TIMESTAMP_FORMAT);
+        }
+        format = parsed;
+    }
 
-        String format = timestampFormat;
-        format = format.replaceAll("&([0-9a-fk-or])", "§$1");
+    private static Format parse(String timestampFormat) {
+        if (timestampFormat == null) {
+            return null;
+        }
+        String withCodes = AMPERSAND_CODE.matcher(timestampFormat).replaceAll("§$1");
 
-        List<String> matches = new ArrayList<>();
+        List<String> codes = new ArrayList<>();
+        Matcher matcher = SECTION_CODE.matcher(withCodes);
+        while (matcher.find()) {
+            codes.add(matcher.group());
+        }
 
-        Matcher m = p.matcher(format);
-        while (m.find()) { matches.add(m.group()); }
-
-        formats = matches.toArray(new String[0]);
-
-        sdf = new SimpleDateFormat(format.replaceAll(p.pattern(), repl));
-
+        String pattern = SECTION_CODE.matcher(withCodes).replaceAll(String.valueOf(PLACEHOLDER));
         try {
-            sdf.format(System.currentTimeMillis());
-        }
-        catch (NullPointerException ex) {
-            LOGGER.warn("[" + MOD_NAME + "] Format is null, using default format.");
-            SetFormat(new ModConfig().getTimestampFormat());
-        }
-        catch (IllegalArgumentException ex) {
-            LOGGER.warn("[" + MOD_NAME + "] Format is not parseable, using default format.");
-            SetFormat(new ModConfig().getTimestampFormat());
+            return new Format(new SimpleDateFormat(pattern), codes.toArray(new String[0]));
+        } catch (IllegalArgumentException e) {
+            return null;
         }
     }
 
-    public static String getFormattedTimestamp() {
-        Timestamp tstamp = new Timestamp(System.currentTimeMillis());
-
-        String tformat = sdf.format(tstamp);
-
-        int i = 0;
-        while(tformat.contains(repl) && i < formats.length) {
-            tformat = tformat.replaceFirst(repl, formats[i++]);
+    public static String getFormattedTimestamp(long time) {
+        Format current = format;
+        String text;
+        synchronized (current.dateFormat) {
+            text = current.dateFormat.format(new Date(time));
         }
 
-        return tformat;
+        StringBuilder result = new StringBuilder(text.length() + current.codes.length * 2);
+        int next = 0;
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (c == PLACEHOLDER && next < current.codes.length) {
+                result.append(current.codes[next++]);
+            } else {
+                result.append(c);
+            }
+        }
+        return result.toString();
     }
 
 }

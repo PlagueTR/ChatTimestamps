@@ -2,19 +2,15 @@ package space.plague.plagueschattimestamps.config;
 
 import space.plague.plagueschattimestamps.Main;
 
-public class ModConfig {
+public final class ModConfig {
 
-    private boolean enableMod;
+    public static final String DEFAULT_TIMESTAMP_FORMAT = "&7[HH:mm:ss] ";
 
-    private String timestampFormat;
+    private boolean enableMod = true;
 
-    private boolean enableHover;
+    private String timestampFormat = DEFAULT_TIMESTAMP_FORMAT;
 
-    public ModConfig() {
-        this.enableMod = true;
-        this.timestampFormat = "&7[HH:mm:ss] ";
-        this.enableHover = false;
-    }
+    private boolean enableHover = false;
 
     public boolean isEnableMod() {
         return enableMod;
@@ -30,7 +26,7 @@ public class ModConfig {
 
     public void setTimestampFormat(String timestampFormat) {
         this.timestampFormat = timestampFormat;
-        Main.SetFormat(timestampFormat);
+        Main.setFormat(timestampFormat);
     }
 
     public boolean isEnableHover() {
@@ -40,4 +36,5 @@ public class ModConfig {
     public void setEnableHover(boolean enableHover) {
         this.enableHover = enableHover;
     }
+
 }
