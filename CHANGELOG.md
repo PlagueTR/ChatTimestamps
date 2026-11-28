@@ -1,6 +1,6 @@
-# 1.3.9
+# 1.3.10
 
-- Minecraft 1.19.4 support
+- Minecraft 1.20 support
 - Changing the settings now also updates the timestamps of messages already in chat
 - Timestamps no longer change or repeat upon chat refreshing
 - The chat log no longer includes the timestamp
