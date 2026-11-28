@@ -1,4 +1,10 @@
- # 1.2.1
+# 1.3.0
 
-- Minecraft 26.3 support
-- Quilt users have to use Quilt Loader 0.30.2-beta.1 or above for the mod to work
+- Minecraft 1.16.5 support
+- Changing the settings now also updates the timestamps of messages already in chat
+- Timestamps no longer change or repeat upon chat refreshing
+- The chat log no longer includes the timestamp
+- Invalid timestamp format no longer crashes the game, config screen rejects it instead
+- Also invalid/broken config file will revert to defaults instead of crashing
+- Fabric version will no longer crash when opening the config without cloth config install, cloth config is now suggested
+- In hover mode, fallback to prefixing the timestamp on messages that can not display the timestamp on hover
