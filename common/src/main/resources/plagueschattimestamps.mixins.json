@@ -4,7 +4,8 @@
   "compatibilityLevel": "${mixin_compatibility}",
   "minVersion": "0.8",
   "client": [
-    "MixinChatComponent"
+    "MixinChatComponent",
+    "MixinChatComponentHistory"
   ],
   "mixins": [],
   "injectors": {
