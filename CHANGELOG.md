@@ -1,4 +1,4 @@
-# 1.3.64
+# 1.3.65
 
 - Timestamps are now only kept for messages that are still in the chat history instead of every message received
 - Compatible with mods that increase the chat history size
