@@ -1,4 +1,3 @@
-# 1.3.67
+# 1.3.68
 
-- Timestamps are now only kept for messages that are still in the chat history instead of every message received
-- Compatible with mods that increase the chat history size
+- Minecraft 26.4 support

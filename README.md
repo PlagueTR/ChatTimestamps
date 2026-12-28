@@ -78,6 +78,7 @@ This mod should be compatible with every mod.
 
 | Minecraft |   Fabric   |    Quilt    |    Forge    |  NeoForge   |
 |:---------:|:----------:|:-----------:|:-----------:|:-----------:|
+| **26.4**  | ✅(1.3.68) | ⏳⁸ |     ❌      | ✅(1.3.68)  |
 | **26.3**  | ✅(1.3.67) | ✅(1.3.67)⁷ |     ❌      | ✅(1.3.67)  |
 | **26.2**  | ✅(1.3.66) | ✅(1.3.66)⁵ |     ❌      | ✅(1.3.66)  |
 |  26.1.2   | ✅(1.3.65) | ✅(1.3.65)⁴ |     ❌      | ✅(1.3.65)  |
@@ -130,6 +131,7 @@ Notes:
 - ⁵: **From 26.2 [Quilt]** users should use Quilt 0.30.0-beta.8 or above for mod menu to work
 - ⁶: **Version 1.0.1** of the mod was compiled for Java 17, launch the game with Java 17 or newer even though older versions of the game could run on Java 16 or 1.8
 - ⁷: **From 26.3 [Quilt]** users should use Quilt 0.30.2-beta.1 or above for the mod to work
+- ⁸: **From 26.4 [Quilt]** is not supported yet since no Quilt Loader release supports mods that require Fabric Loader 0.20.0
 
 [Fabric]: https://fabricmc.net
 [Quilt]: https://quiltmc.org
