@@ -1,3 +1,3 @@
-# 1.3.68
+# 1.3.69
 
-- Minecraft 26.4 support
+- Minecraft 26.4.1 support
